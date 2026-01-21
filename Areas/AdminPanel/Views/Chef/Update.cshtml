@@ -1,0 +1,44 @@
+﻿@model UpdateVM
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create form</h4>
+
+                <form class="forms-sample" method="post" enctype="multipart/form-data">
+
+                    <input type="hidden" asp-for="id_"/>
+
+                    <div class="form-group">
+                        <label asp-for="name">Name</label>
+                        <input asp-for="name" class="form-control" id="exampleInputUsername1" placeholder="Name">
+                        <span class="text-danger" style="color:red;" asp-validation-for="name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="specality">Specality</label>
+                        <input asp-for="specality" class="form-control" id="exampleInputUsername1" placeholder="Specality">
+                        <span class="text-danger" style="color:red;" asp-validation-for="specality"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="description">description</label>
+                        <input asp-for="description" class="form-control" id="exampleInputUsername1" placeholder="description">
+                        <span class="text-danger" style="color:red;" asp-validation-for="description"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="imageFile">imageFile</label>
+                        <input asp-for="imageFile" class="form-control" id="exampleInputUsername1" placeholder="imageFile">
+                        <span class="text-danger" style="color:red;" asp-validation-for="imageFile"></span>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <a asp-action="Index" asp-controller="Chef" class="btn btn-light">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

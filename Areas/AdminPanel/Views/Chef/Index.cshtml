@@ -1,0 +1,71 @@
+﻿
+@model IEnumerable<Chef>
+@{
+    int count = 1;
+}
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">CHef table</h4>
+                <a asp-action="Create" asp-controller="Chef" class="btn btn-primary">Create</a>
+                <div class="table-responsive pt-3">
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>
+                                    #
+                                </th>
+                                <th>
+                                    Name
+                                </th>
+                                <th>
+                                    Specality
+                                </th>
+                                <th>
+                                    Description
+                                </th>
+                                <th>
+                                    ImageFile
+                                </th>
+                                <th>
+                                    Settings
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @count
+                                    </td>
+                                    <td>
+                                        @item.Name
+                                    </td>
+                                    <td>
+                                        @item.Specality
+                                    </td>
+                                    <td>
+                                      @item.Description
+                                    </td>
+                                    <td>
+                                        <img src="~/images/@item.ImageURL" alt="Alternate Text" />
+                                    </td>
+
+                                    <td>
+                                      
+                                        <a asp-action="Update" asp-controller="Chef" asp-route-id="@item.Id" class="btn btn-warning">Update</a>
+                                        <a asp-action="Delete" asp-controller="Chef" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                                    </td>
+                                </tr>
+                                count++;
+
+                            }
+                       
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
